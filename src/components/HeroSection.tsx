@@ -77,7 +77,7 @@ export function HeroSection({
               <span>LINKEDIN</span>
             </a>
 
-            <ResumeActionButton label="RESUME" size="md" />
+            <ResumeActionButton label="RESUME PDF" size="md" />
           </div>
 
           {/* Subtle Mini Rohit Prompt Bar */}

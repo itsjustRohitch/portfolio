@@ -27,6 +27,13 @@ const inconsolata = Inconsolata({
 export const metadata: Metadata = {
   title: `${PROFILE.name} — ${PROFILE.role}`,
   description: PROFILE.pitch,
+  icons: {
+    icon: [
+      { url: "/icon.svg", type: "image/svg+xml" },
+      { url: "/icon.png", type: "image/png", sizes: "192x192" },
+    ],
+    apple: [{ url: "/apple-icon.png", sizes: "180x180", type: "image/png" }],
+  },
   keywords: [
     "AI Systems Engineer",
     "ML Engineer",
