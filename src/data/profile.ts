@@ -75,6 +75,6 @@ export const PROFILE: ProfileData = {
     githubHandle: "@itsjustRohitch",
     linkedin: "https://www.linkedin.com/in/rohit-ch-86b8693b0/",
     email: "rohitch.5616@gmail.com",
-    resumePath: "/resume.pdf",
+    resumePath: "/Rohit_Resume.pdf",
   },
 };

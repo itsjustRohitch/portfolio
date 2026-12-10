@@ -21,8 +21,8 @@ No environment variables or API keys are required.
    npm install
    ```
 
-2. Add your resume PDF (optional — buttons degrade gracefully to an email request popover if absent):
-   - Place your latest resume at `public/resume.pdf`.
+2. Add your resume PDF:
+   - Place your latest resume at `public/Rohit_Resume.pdf`.
 
 3. Start the development server:
    ```bash
