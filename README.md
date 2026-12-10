@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Chinta Sri Durga Rohit — AI & ML Systems Engineer Portfolio
 
 Neo-Brutalist engineering portfolio built with **Next.js (App Router)**, **Tailwind CSS**, **Framer Motion**, **React Three Fiber**, and a zero-API-key **BM25 Grounded Local RAG Engine**.
@@ -43,3 +44,7 @@ npm run build
 2. Import the repository in [Vercel](https://vercel.com/new).
 3. Keep the default Next.js preset (**do not** enable static export, as `/api/chat` uses the Node.js serverless runtime).
 4. Click **Deploy** — zero environment variables required.
+=======
+# portfolio
+Personal portfolio
+>>>>>>> 963f882f4562d1622ca130c6ce742e8340bfaf0b
