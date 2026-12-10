@@ -23,9 +23,7 @@ export function ResumeActionButton({
   return (
     <a
       href={PROFILE.links.resumePath}
-      download="Chinta_Sri_Durga_Rohit_Resume.pdf"
-      target="_blank"
-      rel="noopener noreferrer"
+      download="Rohit_Resume.pdf"
       onMouseEnter={() => setVariant("link")}
       onMouseLeave={() => setVariant("default")}
       className={`brutal-btn bg-[#FAFAF7] text-[#0A0A0A] ${sizeClass}`}
