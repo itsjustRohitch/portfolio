@@ -5,6 +5,7 @@ export type KnowledgeEntity =
   | "job-scout"
   | "stylist-ai"
   | "steam-recommender"
+  | "mini-rohit-slm"
   | "ainsights"
   | "cifake"
   | "profile"
@@ -55,8 +56,8 @@ const STOP_WORDS = new Set([
   "that", "these", "those", "am", "i", "me", "my", "you", "your", "he",
   "his", "him", "she", "her", "it", "its", "we", "our", "they", "their",
   "tell", "explain", "describe", "give", "show", "write", "make", "please",
-  "hey", "hi", "hello", "rohit", "rohits", "mini", "portfolio", "really",
-  "know", "want", "like", "does", "work", "used", "using", "built", "way",
+  "hey", "hi", "hello", "rohit", "rohits", "mini", "really",
+  "know", "want", "like", "does", "used", "using", "way",
   "rather", "also", "without", "across", "every", "never", "within", "based",
 ]);
 
@@ -137,12 +138,12 @@ export const KNOWLEDGE_CHUNKS: KnowledgeChunk[] = [
     id: "skills-overview",
     entity: "profile",
     aspect: "stack",
-    title: "Technical Arsenal & Skills",
-    tags: ["skills", "stack", "database", "infrastructure", "languages"],
+    title: "Technical Arsenal & Tech Stack",
+    tags: ["skills", "stack", "tech-stack", "database", "infrastructure", "languages", "frameworks", "tools"],
     keywords:
-      "technical arsenal skills stack programming languages python c sql mysql sqlite ai machine learning pytorch tensorflow scikit-learn hugging face transformers langchain llm apis local inference gemini ollama rag vector retrieval opencv small language models slms database databases vector stores chromadb faiss backend deployment fastapi docker git github actions streamlit",
+      "tech stack technical arsenal skills programming languages frameworks databases tools know use python c sql mysql sqlite pytorch tensorflow scikit-learn hugging face transformers peft lora gguf quantization langchain llm apis local inference gemini ollama smollm2 rag vector retrieval opencv small language models slms chromadb faiss fastapi docker git github actions streamlit next.js webassembly wllama",
     answer:
-      "My verified Technical Arsenal spans: (1) Programming Languages: Python, C, SQL (MySQL, SQLite); (2) AI & Machine Learning: PyTorch, TensorFlow, Scikit-Learn, Hugging Face Transformers, LangChain, LLM APIs & Local Inference (Gemini, Ollama), RAG & Vector Retrieval, OpenCV, and Small Language Models (SLMs); (3) Databases & Vector Stores: MySQL, SQLite, ChromaDB, FAISS; and (4) Backend & Deployment: FastAPI, Docker, Git & GitHub Actions, and Streamlit.",
+      "My verified tech stack covers: Python, C, SQL (MySQL, SQLite), PyTorch, TensorFlow, Scikit-Learn, Hugging Face Transformers, PEFT/LoRA, GGUF Quantization, LangChain, Gemini, Ollama, SmolLM2, RAG & Vector Retrieval, OpenCV, ChromaDB, FAISS, FastAPI, Docker, Streamlit, Next.js, Git & GitHub Actions, and WebAssembly (wllama).",
   },
   {
     id: "contact-links",
@@ -152,18 +153,18 @@ export const KNOWLEDGE_CHUNKS: KnowledgeChunk[] = [
     tags: ["contact", "email", "github", "linkedin", "resume"],
     keywords:
       "contact email gmail github linkedin resume pdf reach out connect profile handle itsjustrohitch rohitch.5616@gmail.com",
-    answer: `You can reach me at ${PROFILE.links.email}, browse my repositories on GitHub (${PROFILE.links.github}), connect on LinkedIn (${PROFILE.links.linkedin}), or request my latest Resume PDF using the Resume button on this page.`,
+    answer: `You can reach me at ${PROFILE.links.email}, browse my repositories on GitHub (${PROFILE.links.github}), connect on LinkedIn (${PROFILE.links.linkedin}), or download my latest Resume PDF using the button on this page.`,
   },
   {
     id: "all-projects-summary",
     entity: "general",
     aspect: "overview",
-    title: "All Featured Systems & Lab Summary",
-    tags: ["projects", "flagship", "summary", "overview"],
+    title: "Portfolio Work & Projects Overview",
+    tags: ["projects", "work", "flagship", "summary", "overview", "portfolio"],
     keywords:
-      "projects flagship systems built summary overview portfolio all systems resourcescout job-scout stylist ai steam recommender ainsights cifake",
+      "work projects built portfolio flagship systems summary overview all systems what do you do resourcescout job-scout stylist ai steam game recommendation engine mini rohit nano-slm smollm2 ainsights cifake",
     answer:
-      "My 4 Flagship Systems are: (1) ResourceScout — 4-stage self-correcting agentic research engine with a deterministic URL Grounding Gate; (2) Job-Scout Engine — 6-source job aggregator with a 70-point regex filter, SQLite deduplication, local Ollama gemma3:4b, and Telegram C2; (3) Stylist AI — FashionCLIP + exact FAISS IndexFlatIP + mathematical outfit harmonizer; and (4) Steam Game Recommendation Engine — 40k sparse TF-IDF + Bayesian smoothing + novelty slider. My Engineering Lab also features AInsights (R&D prototype) and the CIFAKE Synthetic Image Detector.",
+      "I engineer production AI/ML systems across 5 flagship projects: (1) ResourceScout — 4-stage self-correcting agentic research engine with a deterministic URL Grounding Gate; (2) Job-Scout Engine — 6-source job aggregator with a 70-point regex filter, SQLite deduplication, local Ollama gemma3:4b, and Telegram C2; (3) Stylist AI — FashionCLIP + exact FAISS IndexFlatIP + mathematical outfit harmonizer; (4) Steam Game Recommendation Engine — 40k sparse TF-IDF + Bayesian smoothing + novelty slider; and (5) Mini Rohit Nano-SLM — LoRA SFT fine-tuned SmolLM2-135M quantized to 98.87 MiB Q4_K_M GGUF running in-browser via wllama. My Engineering Lab also features 2 R&D prototypes: AInsights and the CIFAKE Synthetic Image Detector.",
   },
 
   // ---------- SYS // 01: RESOURCESCOUT (5 SUB-CHUNKS) ----------
@@ -394,6 +395,63 @@ export const KNOWLEDGE_CHUNKS: KnowledgeChunk[] = [
       "The Steam Recommender's verified stack: Python, Scikit-Learn (`TfidfVectorizer`), Pandas, NumPy, SciPy (sparse matrices), and Streamlit. Repo: https://github.com/itsjustRohitch/Steam-Game-Recommender-Engine-Project",
   },
 
+  // ---------- SYS // 05: MINI ROHIT NANO-SLM (5 SUB-CHUNKS) ----------
+  {
+    id: "mini-rohit-slm-overview",
+    entity: "mini-rohit-slm",
+    aspect: "overview",
+    title: "Mini Rohit Nano-SLM — Overview",
+    tags: ["mini-rohit-slm", "overview", "smollm2", "lora", "gguf"],
+    keywords:
+      "mini rohit nano-slm sys 05 overview smollm2-135m fine-tune fine-tuning lora sft 135m small language model q4_k_m 98.87 mib gguf apache 2.0 hugging face wllama browser inference 5/6 83.3% 1/6 16.7%",
+    answer:
+      "Mini Rohit Nano-SLM (SYS // 05) is my custom fine-tuned 135M Small Language Model (`HuggingFaceTB/SmolLM2-135M-Instruct` via LoRA SFT, quantized to `98.87 MiB` `Q4_K_M` GGUF, Apache 2.0) hosted on Hugging Face and runnable live in-browser via `@wllama/wllama`. On unseen generalization benchmarks, it beats base SmolLM2-135M `5/6 (83.3%) vs. 1/6 (16.7%)` while enforcing strict `NONE_FOUND` refusal guardrails.",
+  },
+  {
+    id: "mini-rohit-slm-architecture",
+    entity: "mini-rohit-slm",
+    aspect: "architecture",
+    title: "Mini Rohit Nano-SLM — Training & Quantization Pipeline",
+    tags: ["mini-rohit-slm", "architecture", "lora", "quantization", "wllama"],
+    keywords:
+      "mini rohit nano-slm architecture training pipeline lora sft r=16 alpha=32 assistant_only_loss=true leak-free unified-[context] chatml dataset llama.cpp quantization 256.63 mib fp16 98.87 mib q4_k_m gguf indexeddb wllama wasm none_found",
+    answer:
+      "Mini Rohit Nano-SLM is built in 4 stages: (1) Leak-free Unified-`[CONTEXT]` ChatML dataset pairing grounded snippets with explicit `NONE_FOUND` refusal examples; (2) LoRA SFT on `HuggingFaceTB/SmolLM2-135M-Instruct` (`r=16, alpha=32`, `assistant_only_loss=True`); (3) adapter merge and `llama.cpp` quantization from `256.63 MiB` FP16 down to `98.87 MiB` `Q4_K_M` GGUF; and (4) optional client-side WebAssembly inference via `@wllama/wllama` cached in IndexedDB, fed top BM25 `[CONTEXT]` (or `NONE_FOUND`) at `temp=0.1`.",
+  },
+  {
+    id: "mini-rohit-slm-decisions",
+    entity: "mini-rohit-slm",
+    aspect: "decisions",
+    title: "Mini Rohit Nano-SLM — Design Decisions",
+    tags: ["mini-rohit-slm", "decisions", "design", "rationale"],
+    keywords:
+      "mini rohit nano-slm decisions why choice design rationale unified-[context] assistant_only_loss=true none_found refusal guardrail q4_k_m 98.87 mib browser wasm zero gpu cost",
+    answer:
+      "Key engineering decisions in Mini Rohit Nano-SLM: (1) training on a Unified-`[CONTEXT]` ChatML format with `assistant_only_loss=True` and explicit `NONE_FOUND` refusals, lifting unseen generalization from `1/6 (16.7%)` to `5/6 (83.3%)` with zero CGPA/metric hallucinations; and (2) quantizing from `256.63 MiB` FP16 to `98.87 MiB` `Q4_K_M` GGUF so visitors can optionally run neural inference directly in their browser with zero server GPU cost.",
+  },
+  {
+    id: "mini-rohit-slm-limitations",
+    entity: "mini-rohit-slm",
+    aspect: "limitations",
+    title: "Mini Rohit Nano-SLM — Known Limitations",
+    tags: ["mini-rohit-slm", "limitations", "tradeoffs", "weakness"],
+    keywords:
+      "mini rohit nano-slm limitations weakness flaw drawback tradeoff caveat 99 mb download indexeddb 135m parameter capacity scoped grounded qa",
+    answer:
+      "Mini Rohit Nano-SLM's known limitations: first-time neural activation downloads ~99 MiB into browser IndexedDB (mitigated by keeping instant <5ms BM25 retrieval active by default), and its 135M parameter capacity is intentionally scoped to concise grounded Q&A over retrieved `[CONTEXT]` rather than open-ended multi-step reasoning.",
+  },
+  {
+    id: "mini-rohit-slm-stack",
+    entity: "mini-rohit-slm",
+    aspect: "stack",
+    title: "Mini Rohit Nano-SLM — Tech Stack",
+    tags: ["mini-rohit-slm", "stack", "tech"],
+    keywords:
+      "mini rohit nano-slm stack tech tools libraries python pytorch hugging face transformers peft lora llama.cpp gguf quantization wllama wasm",
+    answer:
+      "Mini Rohit Nano-SLM's verified stack: Python, PyTorch, Hugging Face Transformers, PEFT / LoRA (`r=16, alpha=32`), `llama.cpp` (`Q4_K_M` GGUF), and `@wllama/wllama` (WebAssembly). Repo: https://github.com/itsjustRohitch/mini-rohit-slm",
+  },
+
   // ---------- ENGINEERING LAB & LEARNING ARCHIVE (2 CHUNKS) ----------
   {
     id: "ainsights-rnd-lessons",
@@ -471,11 +529,14 @@ const SYNONYM_MAP: Record<string, string[]> = {
   architecture: ["architecture", "pipeline", "stage"],
   pipeline: ["architecture", "stage"],
   flow: ["architecture", "pipeline"],
-  stack: ["stack", "tech", "skills"],
-  tech: ["stack", "skills"],
-  tool: ["stack", "skills"],
-  framework: ["stack", "skills"],
-  language: ["stack", "skills", "python"],
+  stack: ["stack", "tech", "skills", "frameworks", "tools", "languages"],
+  tech: ["stack", "skills", "frameworks", "tools"],
+  tool: ["stack", "skills", "frameworks"],
+  framework: ["stack", "skills", "tools"],
+  language: ["stack", "skills", "python", "sql"],
+  work: ["projects", "work", "portfolio", "flagship", "overview"],
+  built: ["projects", "work", "portfolio", "flagship", "overview"],
+  portfolio: ["projects", "work", "overview", "flagship"],
 
   // Project-specific aliases
   url: ["resourcescout", "grounding", "gate", "architecture"],
@@ -527,6 +588,20 @@ const SYNONYM_MAP: Record<string, string[]> = {
   synthetic: ["cifake", "dft", "cnn"],
   deepfake: ["cifake", "dft", "cnn"],
 
+  smollm2: ["mini-rohit-slm", "smollm2-135m", "lora", "gguf"],
+  lora: ["mini-rohit-slm", "peft", "smollm2-135m", "sft"],
+  peft: ["mini-rohit-slm", "lora", "smollm2-135m"],
+  gguf: ["mini-rohit-slm", "q4_k_m", "llama.cpp", "quantization"],
+  quantization: ["mini-rohit-slm", "gguf", "q4_k_m", "llama.cpp"],
+  quantized: ["mini-rohit-slm", "gguf", "q4_k_m"],
+  wllama: ["mini-rohit-slm", "wasm", "gguf", "browser"],
+  "fine-tune": ["mini-rohit-slm", "lora", "sft", "smollm2-135m"],
+  "fine-tuning": ["mini-rohit-slm", "lora", "sft", "smollm2-135m"],
+  finetune: ["mini-rohit-slm", "lora", "sft", "smollm2-135m"],
+  "135m": ["mini-rohit-slm", "smollm2-135m", "q4_k_m"],
+  "nano-slm": ["mini-rohit-slm", "smollm2-135m", "gguf"],
+  slm: ["mini-rohit-slm", "smollm2-135m", "lora", "gguf"],
+
   college: ["education", "manipal", "chaitanya"],
   university: ["education", "manipal"],
   degree: ["education", "manipal", "btech"],
@@ -547,6 +622,7 @@ const ENTITY_PATTERNS: { entity: KnowledgeEntity; pattern: RegExp }[] = [
   { entity: "job-scout", pattern: /\b(job[\s-]*scout|jobscout|70[\s-]*(pt|point)|telegram\s*(bot|c2))\b/i },
   { entity: "stylist-ai", pattern: /\b(stylist[\s-]*ai|stylist|fashion\s*recommender|fashionclip)\b/i },
   { entity: "steam-recommender", pattern: /\b(steam|steam\s*game|steam\s*recommender)\b/i },
+  { entity: "mini-rohit-slm", pattern: /\b(nano[\s-]*slm|smollm2?|mini[\s-]*rohit[\s-]*slm|135m|gguf|q4_k_m|wllama|lora|peft|fine[\s-]*tun(e|ed|ing))\b/i },
   { entity: "ainsights", pattern: /\b(ainsights?|sanitizegraph)\b/i },
   { entity: "cifake", pattern: /\b(cifake|synthetic\s*image|frequency[\s-]*domain)\b/i },
 ];
@@ -561,19 +637,63 @@ const ASPECT_PATTERNS: { aspect: KnowledgeAspect; pattern: RegExp }[] = [
 const UNVERIFIED_METRIC_PATTERN =
   /\b(daily active|monthly active|dau|mau|active users|user count|how many (users|people|customers|downloads|stars|visitors|clients)|revenue|profit|traffic|uptime|cgpa|gpa|marks|salary|phone number|age)\b/i;
 
+const UNLISTED_INFRA_TOOLS: { label: string; keys: string[] }[] = [
+  { label: "Kubernetes", keys: ["kubernetes", "k8s"] },
+  { label: "AWS", keys: ["aws"] },
+  { label: "GCP", keys: ["gcp"] },
+  { label: "Azure", keys: ["azure"] },
+  { label: "PostgreSQL", keys: ["postgresql", "postgres"] },
+  { label: "MongoDB", keys: ["mongodb", "mongo"] },
+  { label: "Redis", keys: ["redis"] },
+  { label: "GraphQL", keys: ["graphql"] },
+  { label: "Kafka", keys: ["kafka"] },
+];
+
+/**
+ * Detects unlisted adjacent cloud/infra tools with 1-2 char Levenshtein typo tolerance
+ * (e.g., "kubernets" -> "Kubernetes", "postgress" -> "PostgreSQL").
+ */
+export function detectUnlistedInfraTool(rawMessage: string): string | null {
+  const words = rawMessage
+    .toLowerCase()
+    .replace(/[^a-z0-9]/g, " ")
+    .split(/\s+/)
+    .filter(Boolean);
+
+  for (const word of words) {
+    for (const tool of UNLISTED_INFRA_TOOLS) {
+      for (const key of tool.keys) {
+        if (word === key) return tool.label;
+        if (
+          key.length >= 5 &&
+          word.length >= 4 &&
+          word[0] === key[0] &&
+          Math.abs(word.length - key.length) <= 2
+        ) {
+          const maxDist = key.length >= 7 ? 2 : 1;
+          if (levenshtein(word, key) <= maxDist) {
+            return tool.label;
+          }
+        }
+      }
+    }
+  }
+
+  return null;
+}
+
+export function buildUnlistedInfraReply(matchedTool: string): string {
+  return `${matchedTool} is not listed in Rohit's documented portfolio stack yet. However, his verified systems already use Docker, FastAPI, MySQL, SQLite, ChromaDB, and FAISS, and he is eager to pick up adjacent cloud and infrastructure tools like ${matchedTool} on the job.`;
+}
+
 const UNLISTED_TECH_TERMS: { label: string; pattern: RegExp }[] = [
-  { label: "fine-tuning / LoRA", pattern: /\b(fine[\s-]*tun(e|ing)|lora|qlora|peft)\b/i },
   { label: "RLHF / DPO", pattern: /\b(rlhf|dpo|reinforcement learning from human)\b/i },
-  { label: "Kubernetes", pattern: /\b(kubernetes|k8s|helm)\b/i },
-  { label: "AWS / cloud infrastructure", pattern: /\b(aws|amazon web services|sagemaker|ec2|lambda)\b/i },
-  { label: "GCP / Azure", pattern: /\b(gcp|google cloud platform|azure|vertex\s*ai)\b/i },
   { label: "Terraform", pattern: /\b(terraform|pulumi|ansible)\b/i },
-  { label: "Kafka / Spark / Airflow", pattern: /\b(kafka|spark|airflow|dbt|snowflake)\b/i },
-  { label: "Rust / Go / C++", pattern: /\b(rust|golang|c\+\+|cpp|graphql)\b/i },
+  { label: "Spark / Airflow", pattern: /\b(spark|airflow|dbt|snowflake)\b/i },
+  { label: "Rust / Go / C++", pattern: /\b(rust|golang|c\+\+|cpp)\b/i },
   { label: "vLLM / Triton", pattern: /\b(vllm|triton|tensorrt)\b/i },
   { label: "MLflow / W&B", pattern: /\b(mlflow|wandb|weights\s*&\s*biases)\b/i },
   { label: "Pinecone / Weaviate / Milvus / Qdrant", pattern: /\b(pinecone|weaviate|milvus|qdrant)\b/i },
-  { label: "Redis / MongoDB", pattern: /\b(redis|mongodb|cassandra)\b/i },
 ];
 
 // ============================================================================
@@ -752,7 +872,19 @@ export function retrieveGroundedResponse(
   const explicitEntities = detectEntities(trimmed);
   const requestedAspect = detectAspect(trimmed);
 
-  // 3. Honest unlisted-tech guardrail (when user asks about unlisted ML/cloud tech without naming a documented project)
+  // 3. Unlisted adjacent cloud/infra tool boundary check (with 1-2 char typo tolerance)
+  const unlistedInfra = detectUnlistedInfraTool(trimmed);
+  if (unlistedInfra) {
+    return {
+      reply: buildUnlistedInfraReply(unlistedInfra),
+      matchedChunks: [],
+      activeEntity: null,
+      topScore: 0,
+      refused: false,
+    };
+  }
+
+  // 3b. Honest unlisted-tech guardrail (when user asks about other unlisted ML/cloud tech without naming a documented project)
   if (explicitEntities.length === 0) {
     for (const { label, pattern } of UNLISTED_TECH_TERMS) {
       if (pattern.test(trimmed)) {
@@ -873,4 +1005,20 @@ export function retrieveGroundedResponse(
     topScore: Number(top.score.toFixed(2)),
     refused: false,
   };
+}
+
+/**
+ * Client-safe helper for the in-browser SmolLM2-135M Nano-SLM.
+ * Returns the top grounded BM25 [CONTEXT] snippet, or literal "NONE_FOUND"
+ * when a query asks for unverified metrics, unlisted tech, or off-topic content.
+ */
+export function retrieveSlmContext(
+  rawMessage: string,
+  history?: ChatTurn[]
+): { context: string; refused: boolean } {
+  const result = retrieveGroundedResponse(rawMessage, history);
+  if (result.refused || result.matchedChunks.length === 0) {
+    return { context: "NONE_FOUND", refused: true };
+  }
+  return { context: result.reply, refused: false };
 }

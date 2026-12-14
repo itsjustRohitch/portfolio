@@ -346,6 +346,86 @@ export const PROJECTS: ProjectCaseStudy[] = [
     githubUrl:
       "https://github.com/itsjustRohitch/Steam-Game-Recommender-Engine-Project",
   },
+  {
+    id: "mini-rohit-slm",
+    code: "SYS // 05",
+    shortName: "Mini Rohit Nano-SLM",
+    name: "Mini Rohit Nano-SLM (SmolLM2-135M Fine-Tune)",
+    subtitle: "LoRA SFT 135M Small Language Model · Q4_K_M GGUF · In-Browser WASM",
+    status: "PRODUCTION-READY SYSTEM",
+    category: "FINE-TUNED SLM & EDGE INFERENCE",
+    summary:
+      "Fine-tuned HuggingFaceTB/SmolLM2-135M-Instruct via LoRA SFT (r=16, alpha=32, assistant_only_loss=True) on a leak-free Unified-[CONTEXT] ChatML dataset, quantized to 98.87 MiB Q4_K_M GGUF, and served live in-browser via @wllama/wllama.",
+    problem:
+      "Hosting a dedicated LLM backend for a portfolio assistant incurs recurring API costs and latency, while vanilla ultra-small 135M models hallucinate facts or fail refusal guardrails on unseen questions.",
+    whatWasBuilt:
+      "A domain-grounded 135M Small Language Model trained with LoRA SFT on a leak-free Unified-[CONTEXT] ChatML dataset, merged and quantized via llama.cpp from 256.63 MiB FP16 to 98.87 MiB Q4_K_M GGUF (Apache 2.0), hosted on Hugging Face, and wired directly into this portfolio's Mini Rohit drawer via WebAssembly (@wllama/wllama).",
+    flowBadges: [
+      "01 UNIFIED-[CONTEXT] SFT",
+      "02 LORA r=16 / a=32",
+      "03 Q4_K_M 98.87 MiB",
+      "04 IN-BROWSER WLLAMA",
+    ],
+    verifiedHighlights: [
+      "Beats base SmolLM2-135M 5/6 (83.3%) vs. 1/6 (16.7%) on unseen generalization benchmarks",
+      "Quantized via llama.cpp from 256.63 MiB FP16 down to 98.87 MiB (Q4_K_M GGUF, Apache 2.0)",
+      "Enforces strict NONE_FOUND refusal guardrails with zero CGPA or unverified metric hallucinations",
+    ],
+    stack: [
+      "Python",
+      "PyTorch",
+      "Hugging Face Transformers",
+      "PEFT / LoRA",
+      "llama.cpp",
+      "GGUF Quantization",
+      "wllama (WASM)",
+    ],
+    architecture: [
+      {
+        stage: "01",
+        label: "01 UNIFIED-[CONTEXT] DATASET",
+        detail:
+          "Constructed a leak-free Unified-[CONTEXT] ChatML dataset pairing grounded BM25 context snippets with concise factual answers and explicit NONE_FOUND refusal training examples.",
+      },
+      {
+        stage: "02",
+        label: "02 LORA SFT FINE-TUNING",
+        detail:
+          "Fine-tuned HuggingFaceTB/SmolLM2-135M-Instruct with PEFT LoRA (r=16, alpha=32, assistant_only_loss=True) so gradients optimize strictly on assistant responses.",
+      },
+      {
+        stage: "03",
+        label: "03 GGUF QUANTIZATION",
+        detail:
+          "Merged LoRA adapters and quantized via llama.cpp from 256.63 MiB FP16 down to a 98.87 MiB Q4_K_M GGUF artifact hosted on Hugging Face (Apache 2.0).",
+      },
+      {
+        stage: "04",
+        label: "04 IN-BROWSER WASM INFERENCE",
+        detail:
+          "Loads on demand into browser IndexedDB via @wllama/wllama, receives top BM25 [CONTEXT] (or NONE_FOUND), and runs deterministic ChatML generation (temp=0.1) client-side with zero server GPU cost.",
+      },
+    ],
+    decisions: [
+      {
+        title: "Unified-[CONTEXT] Grounding + assistant_only_loss=True",
+        rationale:
+          "Separating retrieved context from parametric memory lets a 135M model generalize to unseen phrasing (5/6 vs. 1/6 base) and cleanly refuse when [CONTEXT] is NONE_FOUND.",
+      },
+      {
+        title: "Q4_K_M GGUF (98.87 MiB) for Client-Side WASM",
+        rationale:
+          "Compressing 256.63 MiB FP16 to 98.87 MiB Q4_K_M makes browser IndexedDB caching practical while keeping zero-cost serverless deployment on Vercel.",
+      },
+    ],
+    limitations: [
+      "First-time activation downloads ~99 MiB over the network into browser IndexedDB (mitigated by keeping instant <5ms BM25 active by default).",
+      "135M parameter capacity is intentionally scoped to concise grounded Q&A over retrieved [CONTEXT] rather than open-ended multi-step reasoning.",
+    ],
+    githubUrl: "https://github.com/itsjustRohitch/mini-rohit-slm",
+    liveDemoUrl:
+      "https://huggingface.co/itsjustrohitch/mini-rohit-smollm2-135m-gguf",
+  },
 ];
 
 export const LAB_ARCHIVE_PROJECTS: LabArchiveProject[] = [

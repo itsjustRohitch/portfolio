@@ -9,12 +9,27 @@ export const runtime = "nodejs";
 const MAX_MESSAGE_LENGTH = 400;
 const RATE_LIMIT_WINDOW_MS = 60_000;
 const RATE_LIMIT_MAX_REQUESTS = 15;
+const MAX_TRACKED_IPS = 250;
 
-// Lightweight in-memory sliding-window rate limiter per IP
+// Bounded in-memory sliding-window rate limiter per IP (prunes stale entries)
 const ipRequests = new Map<string, number[]>();
+
+function pruneStaleIps(now: number): void {
+  for (const [key, timestamps] of ipRequests.entries()) {
+    const recent = timestamps.filter((t) => now - t < RATE_LIMIT_WINDOW_MS);
+    if (recent.length === 0) {
+      ipRequests.delete(key);
+    } else {
+      ipRequests.set(key, recent);
+    }
+  }
+}
 
 function isRateLimited(ip: string): boolean {
   const now = Date.now();
+  if (ipRequests.size > MAX_TRACKED_IPS) {
+    pruneStaleIps(now);
+  }
   const timestamps = ipRequests.get(ip) ?? [];
   const recent = timestamps.filter((t) => now - t < RATE_LIMIT_WINDOW_MS);
   if (recent.length >= RATE_LIMIT_MAX_REQUESTS) {
@@ -39,7 +54,7 @@ export async function POST(req: NextRequest) {
           error:
             "Rate limit reached (15 requests/min). Please wait a moment before asking again.",
         },
-        { status: 429 }
+        { status: 429, headers: { "Cache-Control": "no-store" } }
       );
     }
 
@@ -72,7 +87,7 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // Parse last 6 conversation turns for stateful multi-turn follow-up resolution
+    // Parse last 6 conversation turns (bounded per-turn length to prevent oversized payloads)
     const history: ChatTurn[] = Array.isArray(body.history)
       ? body.history
           .filter(
@@ -83,15 +98,22 @@ export async function POST(req: NextRequest) {
               typeof turn.content === "string"
           )
           .slice(-6)
+          .map((turn) => ({
+            role: turn.role,
+            content: turn.content.slice(0, MAX_MESSAGE_LENGTH),
+          }))
       : [];
 
     // 100% local, zero-key, <5ms deterministic BM25 grounded retrieval
     const retrieved = retrieveGroundedResponse(message, history);
 
-    return NextResponse.json({
-      reply: retrieved.reply,
-      mode: "grounded-bm25",
-    });
+    return NextResponse.json(
+      {
+        reply: retrieved.reply,
+        mode: "grounded-bm25",
+      },
+      { headers: { "Cache-Control": "no-store" } }
+    );
   } catch {
     return NextResponse.json(
       { error: "Unable to process chat request." },

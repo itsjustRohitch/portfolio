@@ -16,6 +16,8 @@ export function TelemetryCursor() {
   const [enabled, setEnabled] = useState(false);
   const [visible, setVisible] = useState(false);
   const [overInput, setOverInput] = useState(false);
+  const visibleRef = React.useRef(false);
+  const overInputRef = React.useRef(false);
 
   const mouseX = useMotionValue(-100);
   const mouseY = useMotionValue(-100);
@@ -40,7 +42,10 @@ export function TelemetryCursor() {
     const handleMove = (e: MouseEvent) => {
       mouseX.set(e.clientX);
       mouseY.set(e.clientY);
-      setVisible(true);
+      if (!visibleRef.current) {
+        visibleRef.current = true;
+        setVisible(true);
+      }
 
       const target = e.target as HTMLElement | null;
       const isTextField = Boolean(
@@ -50,10 +55,18 @@ export function TelemetryCursor() {
             target.tagName === "SELECT" ||
             target.isContentEditable)
       );
-      setOverInput(isTextField);
+      if (overInputRef.current !== isTextField) {
+        overInputRef.current = isTextField;
+        setOverInput(isTextField);
+      }
     };
 
-    const handleLeave = () => setVisible(false);
+    const handleLeave = () => {
+      if (visibleRef.current) {
+        visibleRef.current = false;
+        setVisible(false);
+      }
+    };
 
     window.addEventListener("mousemove", handleMove, { passive: true });
     document.addEventListener("mouseleave", handleLeave);

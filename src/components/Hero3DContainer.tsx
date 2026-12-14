@@ -27,14 +27,15 @@ function StaticTopologyFallback({
   onSelectNode: (nodeId: string) => void;
 }) {
   const coords: Record<string, { x: number; y: number }> = {
-    resourcescout: { x: 76, y: 56 },
-    "job-scout": { x: 284, y: 56 },
+    resourcescout: { x: 76, y: 66 },
+    "job-scout": { x: 284, y: 66 },
     "stylist-ai": { x: 76, y: 174 },
     "steam-recommender": { x: 284, y: 174 },
-    ainsights: { x: 180, y: 214 },
+    "mini-rohit-slm": { x: 180, y: 24 },
+    ainsights: { x: 180, y: 218 },
   };
   const cx = 180;
-  const cy = 116;
+  const cy = 120;
 
   return (
     <div className="flex h-full w-full items-center justify-center p-3">
@@ -149,6 +150,7 @@ export function Hero3DContainer({ onSelectProjectById }: Hero3DContainerProps) {
       const gl =
         testCanvas.getContext("webgl2") || testCanvas.getContext("webgl");
       if (gl) {
+        gl.getExtension("WEBGL_lose_context")?.loseContext();
         const timer = window.setTimeout(() => setEnableWebGL(true), 120);
         return () => window.clearTimeout(timer);
       }
@@ -250,7 +252,7 @@ export function Hero3DContainer({ onSelectProjectById }: Hero3DContainerProps) {
 
       {/* Bottom Telemetry Strip */}
       <div className="z-10 flex items-center justify-between border-t-[2.5px] border-[#0A0A0A] bg-[#FAFAF7] px-4 py-2 font-mono text-[11px] font-bold text-[#0A0A0A]/80">
-        <span>NODES: 4 FLAGSHIP + 1 R&amp;D LAB</span>
+        <span>NODES: 5 FLAGSHIP + 1 R&amp;D LAB</span>
         <span className="text-[#14532D]">
           {hoveredNode ? `ACTIVE: ${hoveredNode.code}` : "HOVER OR CLICK NODE"}
         </span>

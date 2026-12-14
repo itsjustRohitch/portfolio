@@ -30,6 +30,8 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
       "TensorFlow",
       "Scikit-Learn",
       "Hugging Face Transformers",
+      "PEFT / LoRA",
+      "GGUF Quantization",
       "LangChain",
       "LLM APIs & Local Inference (Gemini, Ollama)",
       "RAG & Vector Retrieval",

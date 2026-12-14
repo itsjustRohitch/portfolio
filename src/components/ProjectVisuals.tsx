@@ -208,3 +208,45 @@ export function SparseBayesianSchematic2D() {
     </div>
   );
 }
+
+/**
+ * Custom 2D technical schematic for Mini Rohit Nano-SLM (SmolLM2-135M -> LoRA SFT -> Q4_K_M -> wllama WASM)
+ */
+export function NanoSlmSchematic2D() {
+  return (
+    <div
+      aria-hidden="true"
+      className="flex h-16 w-full items-center justify-between border-[2px] border-[#0A0A0A] bg-[#EBF3EB] px-2.5 py-1.5"
+    >
+      <svg viewBox="0 0 280 48" className="h-full w-full">
+        <rect x="4" y="8" width="66" height="32" fill="#FAFAF7" stroke="#0A0A0A" strokeWidth="2.5" />
+        <text x="37" y="21" textAnchor="middle" fontSize="6.8" fontFamily="monospace" fontWeight="800" fill="#0A0A0A">
+          SMOLLM2-135M
+        </text>
+        <text x="37" y="32" textAnchor="middle" fontSize="6.2" fontFamily="monospace" fontWeight="700" fill="#0A0A0A">
+          LORA r=16 a=32
+        </text>
+
+        <line x1="70" y1="24" x2="86" y2="24" stroke="#0A0A0A" strokeWidth="2.5" />
+
+        <rect x="86" y="8" width="84" height="32" fill="#B8FF00" stroke="#0A0A0A" strokeWidth="2.5" />
+        <text x="128" y="21" textAnchor="middle" fontSize="7.2" fontFamily="monospace" fontWeight="800" fill="#0A0A0A">
+          Q4_K_M GGUF
+        </text>
+        <text x="128" y="32" textAnchor="middle" fontSize="6.5" fontFamily="monospace" fontWeight="700" fill="#0A0A0A">
+          98.87 MiB
+        </text>
+
+        <line x1="170" y1="24" x2="186" y2="24" stroke="#0A0A0A" strokeWidth="2.5" />
+
+        <rect x="186" y="8" width="90" height="32" fill="#FF5C00" stroke="#0A0A0A" strokeWidth="2.5" />
+        <text x="231" y="21" textAnchor="middle" fontSize="7.2" fontFamily="monospace" fontWeight="800" fill="#FAFAF7">
+          WLLAMA WASM
+        </text>
+        <text x="231" y="32" textAnchor="middle" fontSize="6.5" fontFamily="monospace" fontWeight="700" fill="#FAFAF7">
+          5/6 UNSEEN
+        </text>
+      </svg>
+    </div>
+  );
+}

@@ -18,7 +18,7 @@ export const TOPOLOGY_NODES: TopologyNodeSpec[] = [
     category: "4-Stage Self-Correcting Agentic Research Engine",
     stack: ["Python", "Gemini API", "Pydantic", "Streamlit"],
     edgeTag: "Gemini",
-    position: [-1.62, 1.02, 0.3],
+    position: [-1.62, 0.96, 0.3],
     actionLabel: "CLICK TO INSPECT CASE STUDY →",
   },
   {
@@ -28,7 +28,7 @@ export const TOPOLOGY_NODES: TopologyNodeSpec[] = [
     category: "Automated Ingestion, Heuristic-LLM Triage & Telegram C2",
     stack: ["FastAPI", "SQLite", "Ollama", "Docker"],
     edgeTag: "SQLite",
-    position: [1.62, 0.98, 0.2],
+    position: [1.62, 0.94, 0.2],
     actionLabel: "CLICK TO INSPECT CASE STUDY →",
   },
   {
@@ -38,7 +38,7 @@ export const TOPOLOGY_NODES: TopologyNodeSpec[] = [
     category: "Visual Embedding Retrieval & Outfit Harmonization",
     stack: ["FAISS", "PyTorch", "OpenCV", "FastAPI"],
     edgeTag: "FAISS",
-    position: [-1.58, -0.98, 0.25],
+    position: [-1.58, -0.96, 0.25],
     actionLabel: "CLICK TO INSPECT CASE STUDY →",
   },
   {
@@ -48,7 +48,17 @@ export const TOPOLOGY_NODES: TopologyNodeSpec[] = [
     category: "Sparse TF-IDF Retrieval & Bayesian Re-Ranking",
     stack: ["Python", "Scikit-Learn", "SciPy", "Streamlit"],
     edgeTag: "TF-IDF",
-    position: [1.62, -0.96, 0.3],
+    position: [1.62, -0.94, 0.3],
+    actionLabel: "CLICK TO INSPECT CASE STUDY →",
+  },
+  {
+    id: "mini-rohit-slm",
+    label: "Nano-SLM 135M",
+    code: "SYS // 05",
+    category: "LoRA SFT SmolLM2-135M · Q4_K_M GGUF · In-Browser WASM",
+    stack: ["PyTorch", "PEFT / LoRA", "llama.cpp", "wllama"],
+    edgeTag: "GGUF",
+    position: [0, 1.56, -0.15],
     actionLabel: "CLICK TO INSPECT CASE STUDY →",
   },
   {

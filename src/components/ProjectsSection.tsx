@@ -21,6 +21,7 @@ import {
   PipelineSchematic2D,
   TwoStageSchematic2D,
   SparseBayesianSchematic2D,
+  NanoSlmSchematic2D,
 } from "./ProjectVisuals";
 
 interface ProjectsSectionProps {
@@ -255,6 +256,9 @@ export function ProjectsSection({ onSelectProject }: ProjectsSectionProps) {
                   {activeProject.id === "stylist-ai" && <TwoStageSchematic2D />}
                   {activeProject.id === "steam-recommender" && (
                     <SparseBayesianSchematic2D />
+                  )}
+                  {activeProject.id === "mini-rohit-slm" && (
+                    <NanoSlmSchematic2D />
                   )}
                   <p className="mt-2 font-mono text-[11px] font-bold uppercase tracking-wider text-[#14532D] lg:text-right">
                     SYSTEM ARCHITECTURE SCHEMATIC
